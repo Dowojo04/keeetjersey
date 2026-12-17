@@ -142,7 +142,6 @@
     const alerts = [];
     const pr = o.paymentsReady;
     if (!pr.paystack && !pr.transfer && !pr.pod) alerts.push('<div class="alert red"><b>Customers can\'t order yet:</b> no way to pay is switched on. Go to <a href="#settings" data-go="settings">Settings</a> and add your bank details or Paystack key.</div>');
-    else if (!pr.paystack && !pr.transfer) alerts.push('<div class="alert">Only pay on delivery is on. Add your <a href="#settings" data-go="settings">bank details or Paystack key</a> so customers can pay before delivery.</div>');
     if (!o.emailReady) alerts.push('<div class="alert blue">Order emails are off. Set up email in <a href="#settings" data-go="settings">Settings</a> so customers get confirmations and you hear about new orders.</div>');
     if (o.attention) alerts.push(`<div class="alert red"><b>${o.attention} order${o.attention > 1 ? 's need' : ' needs'} checking</b>: paid after it had expired and the stock had run out. <a href="#orders" data-go="orders">Open orders</a>.</div>`);
     panel('overview').innerHTML = `
@@ -555,16 +554,15 @@
           <h2>Pickup</h2>
           <label class="check"><input type="checkbox" name="pickup" ${d.pickup.enabled ? 'checked' : ''}> Customers can pick up their order (free)</label>
           <label>Pickup address<input class="in" name="pickupAddress" value="${esc(d.pickup.address)}" placeholder="e.g. Shop 12, Ikeja City Mall, Lagos"></label>
-          <label>How long delivery usually takes<input class="in" name="days" value="${esc(d.days)}" placeholder="e.g. 2–5 working days"></label>
+          <p class="muted small">Customers are told their delivery date depends on the jersey and the day they order.</p>
         </div>
         <div class="card">
           <div class="head" style="margin-bottom:.6rem"><h2 style="margin:0">Delivery fees by state</h2>
             <div class="row"><input class="in" id="bulkFee" type="number" min="0" placeholder="Fee in ₦" style="width:130px;margin:0"><button type="button" class="btn sm" id="bulkApply">Set for all states</button></div></div>
-          <p class="muted small">Untick "Deliver" for states you don't deliver to. Tick "Pay on delivery" where you accept payment when the order arrives (leave all unticked to allow it everywhere).</p>
-          <div class="tbl-wrap states-tbl"><table><thead><tr><th>State</th><th>Deliver</th><th>Fee (₦)</th><th>Pay on delivery</th></tr></thead><tbody>
+          <p class="muted small">Untick "Deliver" for states you don't deliver to.</p>
+          <div class="tbl-wrap states-tbl"><table><thead><tr><th>State</th><th>Deliver</th><th>Fee (₦)</th></tr></thead><tbody>
             ${d.states.map((x) => `<tr><td>${esc(x.state)}</td><td><input type="checkbox" data-st="${esc(x.state)}" data-k="enabled" ${x.enabled ? 'checked' : ''} aria-label="Deliver to ${esc(x.state)}"></td>
-              <td><input type="number" min="0" data-st="${esc(x.state)}" data-k="fee" value="${x.fee}" aria-label="Fee for ${esc(x.state)}"></td>
-              <td><input type="checkbox" data-st="${esc(x.state)}" data-k="pod" ${d.podStates.includes(x.state) ? 'checked' : ''} aria-label="Pay on delivery in ${esc(x.state)}"></td></tr>`).join('')}
+              <td><input type="number" min="0" data-st="${esc(x.state)}" data-k="fee" value="${x.fee}" aria-label="Fee for ${esc(x.state)}"></td></tr>`).join('')}
           </tbody></table></div>
         </div>
         <div class="sticky-save"><button class="btn primary" id="dlSave">Save delivery settings</button></div>
@@ -582,9 +580,8 @@
         enabled: $(`[data-st="${CSS.escape(x.state)}"][data-k="enabled"]`).checked,
         fee: Number($(`[data-st="${CSS.escape(x.state)}"][data-k="fee"]`).value) || 0,
       }));
-      const podStates = d.states.filter((x) => $(`[data-st="${CSS.escape(x.state)}"][data-k="pod"]`).checked).map((x) => x.state);
       busy($('#dlSave'), async () => {
-        await api('PUT', '/api/admin/settings', { delivery: { pickup: { enabled: f.pickup.checked, address: f.pickupAddress.value }, days: f.days.value, states, podStates } });
+        await api('PUT', '/api/admin/settings', { delivery: { pickup: { enabled: f.pickup.checked, address: f.pickupAddress.value }, days: '', states, podStates: [] } });
         toast('Delivery settings saved');
       });
     });
@@ -627,7 +624,6 @@
             <label>Account number<input class="in" name="accountNumber" value="${esc(s.bank.accountNumber)}" inputmode="numeric"></label>
             <label>Account name<input class="in" name="accountName" value="${esc(s.bank.accountName)}"></label>
           </div>
-          <label class="check"><input type="checkbox" name="pay_pod" ${s.payments.pod ? 'checked' : ''}> Pay on delivery or at pickup <span class="hint" style="display:inline">(choose the states under Delivery)</span></label>
         </div>
 
         <div class="card"><h2>Jerseys</h2>
@@ -661,7 +657,7 @@
       e.preventDefault();
       const body = {
         storeName: f.storeName.value, tagline: f.tagline.value, whatsapp: f.whatsapp.value, phone: f.phone.value, email: f.email.value, address: f.address.value, instagram: f.instagram.value,
-        payments: { paystack: f.pay_paystack.checked, transfer: f.pay_transfer.checked, pod: f.pay_pod.checked },
+        payments: { paystack: f.pay_paystack.checked, transfer: f.pay_transfer.checked, pod: false },
         bank: { bankName: f.bankName.value, accountNumber: f.accountNumber.value, accountName: f.accountName.value },
         printing: { fee: Number(f.printFee.value) || 0, maxName: Number(f.maxName.value) || 12 },
         lowStock: Number(f.lowStock.value) || 0,

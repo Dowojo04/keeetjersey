@@ -1,5 +1,5 @@
 // Keeetjersey: online jersey store with orders, stock per size, Paystack, bank transfer,
-// pay on delivery, custom name & number printing, and an admin dashboard.
+// custom name & number printing, and an admin dashboard.
 // No dependencies: run with `node server.js` (Node 18+).
 'use strict';
 
@@ -201,7 +201,7 @@ function paymentOptions() {
   return {
     paystack: !!(p.paystack && paystackKey()),
     transfer: !!(p.transfer && b.accountNumber && b.bankName),
-    pod: !!p.pod,
+    pod: false, // the store does not take payment on delivery
   };
 }
 
@@ -660,7 +660,7 @@ function updateSettings(b) {
   if (Array.isArray(b.categories)) s.categories = b.categories.map((c) => str(c, 40)).filter(Boolean).slice(0, 20);
   if (b.lowStock !== undefined) s.lowStock = int(b.lowStock, 0, 1000);
   if (b.printing) s.printing = { fee: int(b.printing.fee, 0, 1000000), maxName: int(b.printing.maxName, 3, 20) };
-  if (b.payments) s.payments = { paystack: !!b.payments.paystack, transfer: !!b.payments.transfer, pod: !!b.payments.pod };
+  if (b.payments) s.payments = { paystack: !!b.payments.paystack, transfer: !!b.payments.transfer, pod: false };
   if (b.bank) s.bank = { bankName: str(b.bank.bankName, 80), accountName: str(b.bank.accountName, 120), accountNumber: str(b.bank.accountNumber, 20).replace(/\s/g, '') };
   if (b.delivery) {
     const d = b.delivery;

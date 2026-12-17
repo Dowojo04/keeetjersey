@@ -51,9 +51,9 @@
     if (S.tagline) { $('#tagline').textContent = S.tagline; $('#footTagline').textContent = S.tagline; }
     $('#year').textContent = new Date().getFullYear();
     $('#perkPrint').textContent = `Add a name and number for ${naira(S.printing.fee)}`;
-    $('#perkDelivery').textContent = S.delivery.pickup.enabled ? `${S.delivery.days || 'Fast delivery'}, or pick up from us` : (S.delivery.days || 'Fast, tracked delivery');
-    const pays = [S.payments.paystack && 'card or transfer online', S.payments.transfer && 'bank transfer', S.payments.pod && 'pay on delivery'].filter(Boolean);
-    $('#perkPay').textContent = pays.length ? pays.join(', ').replace(/^./, (c) => c.toUpperCase()) : 'Simple and secure';
+    $('#perkDelivery').textContent = S.delivery.pickup.enabled ? 'Date depends on the jersey and when you order, or pick up from us' : 'Date depends on the jersey and when you order';
+    const pays = [S.payments.paystack && 'card or transfer online', S.payments.transfer && 'bank transfer'].filter(Boolean);
+    $('#perkPay').textContent = pays.length ? pays.join(', ').replace(/^./, (c) => c.toUpperCase()) : 'Pay online or by bank transfer before we send it';
     renderContact();
     loadCart();
     renderChips();
@@ -388,7 +388,7 @@
       sel.insertAdjacentHTML('beforeend', S.delivery.states.map((s) => `<option value="${esc(s.state)}">${esc(s.state)} (${naira(s.fee)})</option>`).join(''));
     }
     $('#pickupOpt').hidden = !S.delivery.pickup.enabled;
-    $('#coDays').textContent = S.delivery.days ? `Delivery usually takes ${S.delivery.days}.` : '';
+    $('#coDays').textContent = 'Your delivery date depends on the jersey you choose and the day you order. We confirm it with you after you order.';
     $('#coPickup').innerHTML = `Pick up${S.delivery.pickup.address ? ` from <b>${esc(S.delivery.pickup.address)}</b>` : ' from our store'}. We'll message you when your order is ready.`;
     // restore details from the last order on this device
     try {
@@ -405,7 +405,6 @@
     const opts = [];
     if (o.paystack) opts.push(['paystack', 'Pay now online', 'Card, bank transfer or USSD through Paystack. Your order is confirmed straight away.']);
     if (o.transfer) opts.push(['transfer', 'Bank transfer', 'Send the money to our account. We confirm your order when it arrives.']);
-    if (o.pod) opts.push(['pod', 'Pay on delivery', S.delivery.podStates.length ? `Pay when it arrives. Available in ${S.delivery.podStates.join(', ')}, or when you pick up.` : 'Pay cash or transfer when your order arrives.']);
     const prev = (form.elements.payment && form.elements.payment.value) || '';
     $('#payOpts').innerHTML = opts.length
       ? opts.map(([v, t, d], i) => `<label data-pay="${v}"><input type="radio" name="payment" value="${v}" ${(prev ? prev === v : i === 0) ? 'checked' : ''}><span>${t}<small>${esc(d)}</small></span></label>`).join('')

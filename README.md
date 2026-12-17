@@ -2,7 +2,7 @@
 
 Live store: https://keeetjersey.vercel.app (pre-orders)
 
-An online jersey store: customers browse jerseys, pick a size, add their own name and number, and order with delivery anywhere in Nigeria or pickup. They pay online with Paystack, by bank transfer, or on delivery. You manage orders, stock and settings from a dashboard.
+An online jersey store: customers browse jerseys, pick a size, add their own name and number, and order with delivery anywhere in Nigeria or pickup. They pay online with Paystack or by bank transfer. You manage orders, stock and settings from a dashboard.
 
 No dependencies: it only needs [Node.js](https://nodejs.org) 18 or newer.
 
@@ -26,10 +26,9 @@ The store starts with 8 sample jerseys so you can see how it looks. Edit or dele
 2. **Settings › Payments** (switch on any or all):
    - **Paystack**: paste your secret key (Paystack dashboard › Settings › API Keys & Webhooks). Start with the `sk_test_…` key and pay with Paystack's test cards, then switch to `sk_live_…`. In the same Paystack page, set the **Webhook URL** to `https://your-domain/api/paystack/webhook` so payments are confirmed even if the customer closes the page. Online payment only shows to customers once a key is saved.
    - **Bank transfer**: enter bank, account number and name. Customers see them after ordering and use their order number as the description. You mark the order **Paid** when the money arrives.
-   - **Pay on delivery**: customers pay when it arrives or at pickup. Choose which states allow it under **Delivery**.
 3. **Settings › Jerseys**: the name & number printing fee, the longest name allowed, the low-stock warning level, and the categories shown as filters.
 4. **Settings › Order emails**: your email server details (Gmail needs an *app password*). Then customers get a confirmation and updates, and you get an email for every new order. Press **Send a test email** to check.
-5. **Delivery**: pickup address, delivery time, a fee for each state, which states you deliver to and where pay on delivery is allowed.
+5. **Delivery**: pickup address, a fee for each state and which states you deliver to. Customers are told the delivery date depends on the jersey and the day they order.
 
 ## How orders work
 
