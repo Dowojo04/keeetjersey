@@ -751,7 +751,10 @@ function ordersCsv() {
 // -------------------------------------------------------------------- routes
 async function route(req, res) {
   const url = new URL(req.url, 'http://x');
-  const p = url.pathname;
+  // On Vercel every /api/... request is rewritten to /api/index?__path=...; put the original path back.
+  const fwd = url.searchParams.get('__path');
+  const p = url.pathname === '/api/index' && fwd !== null ? '/api/' + fwd.replace(/^\/+/, '') : url.pathname;
+  url.searchParams.delete('__path');
   const m = req.method;
 
   if (!p.startsWith('/api/')) {
@@ -956,7 +959,8 @@ async function handler(req, res) {
     return send(res, 500, { error: 'The store could not load its data. Check the database settings.' });
   }
   if (SERVERLESS) {
-    const p = String(req.url || '').split('?')[0];
+    const q = new URL(req.url || '/', 'http://x');
+    const p = q.searchParams.get('__path') !== null ? '/api/' + q.searchParams.get('__path') : q.pathname;
     const needsFresh = req.method !== 'GET' || p.startsWith('/api/admin/') || Date.now() - lastLoad > 3000;
     inflight++;
     if (store.name === 'Supabase' && inflight === 1 && needsFresh) await reloadDb();
