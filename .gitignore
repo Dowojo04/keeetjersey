@@ -1,0 +1,6 @@
+data/
+node_modules/
+.env
+.vercel
+backup-before-photos/
+backup-before-redesign/

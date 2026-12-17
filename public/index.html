@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Keeetjersey | Football jerseys, delivered</title>
+  <meta name="description" content="Club, national team, retro and kids football jerseys. Add your own name and number. Pay online, by transfer or on delivery. Delivery across Nigeria.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/theme.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="logo" href="/" data-store-name>Keeetjersey</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#shop">Shop</a>
+        <a href="#how">How it works</a>
+        <a href="/order.html">Track order</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to dark mode">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="cart-btn" id="openCart" type="button" aria-label="Open your pre-orders">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z M6 6 5 3H2 M9 20.5a1 1 0 1 0 0-.01 M18 20.5a1 1 0 1 0 0-.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Pre-orders</span>
+        <b id="cartCount" class="count" hidden>0</b>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="pill">Pre-orders are open</p>
+      <h1>Reserve your 25/26 jersey.</h1>
+      <p class="lead" id="tagline">Football jerseys for every fan: club, country, retro and custom.</p>
+      <p class="lead-2">Pre-order now and we deliver as soon as the new stock lands.</p>
+      <div class="hero-cta">
+        <a class="btn btn-pop" href="#shop">Pre-order now</a>
+        <a class="btn btn-line" href="/order.html">Track a pre-order</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <span class="big-num" aria-hidden="true">26</span>
+      <img src="/images/hero.jpg" alt="A smiling footballer in a blue kit holding a ball" width="1000" height="1250">
+      <form class="try" id="tryForm" aria-label="Try your name on a jersey">
+        <div class="try-art" id="tryArt" aria-hidden="true"></div>
+        <div class="try-fields">
+          <p class="try-title">Try your name on the back</p>
+          <label><span class="sr">Name</span><input id="tryName" maxlength="12" autocomplete="off" placeholder="Your name"></label>
+          <label><span class="sr">Number</span><input id="tryNum" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="10"></label>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-run">
+    <span>Pre-orders open</span><span>Your name and number on the back</span><span>Delivery across Nigeria</span><span>Pay your way</span><span>New season kits</span>
+    <span>Pre-orders open</span><span>Your name and number on the back</span><span>Delivery across Nigeria</span><span>Pay your way</span><span>New season kits</span>
+  </div></div>
+
+  <section class="perks">
+    <div class="wrap perks-row">
+      <div><strong>Your name, your number</strong><span id="perkPrint">Custom printing on most jerseys</span></div>
+      <div><strong>Delivery across Nigeria</strong><span id="perkDelivery">Or pick up from us</span></div>
+      <div><strong>Pay your way</strong><span id="perkPay">Online, bank transfer or on delivery</span></div>
+    </div>
+  </section>
+
+  <main id="shop" class="wrap shop">
+    <div class="shop-head">
+      <h2>Pre-order jerseys</h2>
+      <div class="tools">
+        <label class="search"><span class="sr">Search</span><input id="search" type="search" placeholder="Search team or jersey"></label>
+        <label><span class="sr">Sort</span>
+          <select id="sort">
+            <option value="featured">Most wanted</option>
+            <option value="new">Newest</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div class="chips" id="chips" role="tablist" aria-label="Categories"></div>
+    <div class="grid" id="grid" aria-live="polite"><p class="muted">Loading jerseys…</p></div>
+  </main>
+
+  <section id="how" class="how">
+    <img class="how-photo" src="/images/fans.jpg" alt="Fans in green caps and jerseys watching a match from the stands" loading="lazy" width="1800" height="1200">
+    <div class="how-body">
+      <h2>How pre-orders work</h2>
+      <ol class="steps">
+        <li><b>1</b><div><h3>Reserve your jersey</h3><p>Choose your size. Want your name and number on the back? Add it and see a preview.</p></div></li>
+        <li><b>2</b><div><h3>Place your pre-order</h3><p>Pay online by card or transfer, send a bank transfer, or pay when it arrives (where available).</p></div></li>
+        <li><b>3</b><div><h3>We deliver when it lands</h3><p>When the new stock arrives we send it to your door anywhere in Nigeria, or you pick it up. Track it any time with your pre-order number.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <footer id="contact" class="foot">
+    <div class="wrap foot-grid">
+      <div>
+        <p class="logo" data-store-name>Keeetjersey</p>
+        <p class="muted" id="footTagline"></p>
+      </div>
+      <div id="contactList" class="contact-list"></div>
+      <div>
+        <a href="/order.html">Track your order</a><br>
+        <a href="#shop">Shop all jerseys</a>
+      </div>
+    </div>
+    <p class="wrap small muted">© <span id="year"></span> <span data-store-name>Keeetjersey</span></p>
+  </footer>
+
+  <!-- product details -->
+  <dialog id="productDlg" class="dlg dlg-wide" aria-labelledby="pName">
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+    <div class="pd">
+      <div class="pd-media">
+        <div class="pd-main" id="pMain"></div>
+        <div class="pd-thumbs" id="pThumbs"></div>
+      </div>
+      <form class="pd-info" id="pForm">
+        <p class="eyebrow" id="pTeam"></p>
+        <h2 id="pName"></h2>
+        <p class="price" id="pPrice"></p>
+        <p id="pDesc" class="muted"></p>
+        <p class="pre-note">Pre-order: we deliver as soon as the new stock lands, and keep you updated by message.</p>
+        <fieldset>
+          <legend>Size</legend>
+          <div class="sizes" id="pSizes"></div>
+          <p class="small muted" id="pStock"></p>
+        </fieldset>
+        <div id="pPrintWrap" class="print-box" hidden>
+          <label class="check"><input type="checkbox" id="pPrint"> Add a name and number on the back <b id="pPrintFee"></b></label>
+          <div id="pPrintFields" class="row2" hidden>
+            <label>Name<input id="pPrintName" maxlength="12" autocomplete="off" placeholder="e.g. ADE"></label>
+            <label>Number<input id="pPrintNumber" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="9"></label>
+          </div>
+          <p class="small muted" id="pPrintNote" hidden>Custom printed jerseys can't be returned or swapped.</p>
+        </div>
+        <div class="qty-row">
+          <label>Quantity
+            <span class="qty"><button type="button" id="pMinus" aria-label="Less">−</button><input id="pQty" type="number" min="1" max="20" value="1"><button type="button" id="pPlus" aria-label="More">+</button></span>
+          </label>
+          <button class="btn btn-primary grow" type="submit" id="pAdd">Add to cart</button>
+        </div>
+        <p class="err" id="pErr" role="alert"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- cart -->
+  <div class="drawer-back" id="cartBack" hidden></div>
+  <aside class="drawer" id="cart" aria-label="Your pre-orders" aria-hidden="true">
+    <div class="drawer-head"><h2>Your pre-orders</h2><button class="x" type="button" id="closeCart" aria-label="Close cart">×</button></div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div class="sum-line"><span>Items</span><b id="cartSubtotal">₦0</b></div>
+      <p class="small muted">Delivery is added at checkout.</p>
+      <button class="btn btn-primary full" id="toCheckout" type="button">Continue to pre-order</button>
+    </div>
+  </aside>
+
+  <!-- checkout -->
+  <dialog id="checkoutDlg" class="dlg dlg-wide" aria-labelledby="coTitle">
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+    <form id="coForm" class="co" novalidate>
+      <div class="co-main">
+        <h2 id="coTitle">Complete your pre-order</h2>
+        <fieldset>
+          <legend>Your details</legend>
+          <label>Full name<input name="name" autocomplete="name" required></label>
+          <div class="row2">
+            <label>Phone (WhatsApp if you have it)<input name="phone" type="tel" autocomplete="tel" required></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Delivery</legend>
+          <div class="seg" id="coMethod">
+            <label><input type="radio" name="deliveryMethod" value="delivery" checked> Deliver to me</label>
+            <label id="pickupOpt"><input type="radio" name="deliveryMethod" value="pickup"> I'll pick it up</label>
+          </div>
+          <div id="coDelivery">
+            <div class="row2">
+              <label>State<select name="state" id="coState" required><option value="">Choose your state</option></select></label>
+              <label>City / Area<input name="city" autocomplete="address-level2" required></label>
+            </div>
+            <label>Street address<input name="address" autocomplete="street-address" required></label>
+            <p class="small muted" id="coDays"></p>
+          </div>
+          <p id="coPickup" class="note" hidden></p>
+        </fieldset>
+        <fieldset>
+          <legend>Payment</legend>
+          <div class="pay-opts" id="payOpts"></div>
+          <div id="bankBox" class="note" hidden></div>
+        </fieldset>
+        <label>Anything we should know? (optional)<textarea name="note" rows="2" maxlength="500"></textarea></label>
+      </div>
+      <aside class="co-side">
+        <h3>Pre-order summary</h3>
+        <div id="coItems"></div>
+        <div class="sum-line"><span>Items</span><b id="coSubtotal"></b></div>
+        <div class="sum-line"><span>Delivery</span><b id="coFee"></b></div>
+        <div class="sum-line total"><span>Total</span><b id="coTotal"></b></div>
+        <button class="btn btn-primary full" type="submit" id="coSubmit">Place pre-order</button>
+        <p class="err" id="coErr" role="alert"></p>
+      </aside>
+    </form>
+    <div id="coDone" class="done" hidden></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/jersey.js"></script>
+  <script src="/shop.js"></script>
+  <script src="/hero.js"></script>
+</body>
+</html>

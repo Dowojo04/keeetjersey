@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Store dashboard</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <!-- sign in -->
+  <main id="login" class="center" hidden>
+    <form class="box" id="loginForm">
+      <h1>Store dashboard</h1>
+      <p class="muted">Sign in to manage orders and products.</p>
+      <label>Password<input type="password" name="password" autocomplete="current-password" required autofocus></label>
+      <button class="btn primary full" type="submit">Sign in</button>
+      <p class="err" id="loginErr" role="alert"></p>
+    </form>
+  </main>
+
+  <!-- first sign-in: choose a password -->
+  <main id="mustChange" class="center" hidden>
+    <form class="box" id="firstPwForm">
+      <h1>Choose your password</h1>
+      <p class="muted">You signed in with a temporary password. Choose your own (at least 12 characters).</p>
+      <label>Temporary password<input type="password" name="current" autocomplete="current-password" required></label>
+      <label>New password<input type="password" name="password" autocomplete="new-password" minlength="12" required></label>
+      <button class="btn primary full" type="submit">Save password</button>
+      <p class="err" role="alert"></p>
+    </form>
+  </main>
+
+  <!-- dashboard -->
+  <div id="app" class="app" hidden>
+    <aside class="side">
+      <p class="brand" id="brand">Keeetjersey</p>
+      <nav id="tabs">
+        <button data-tab="overview" aria-current="page">Overview</button>
+        <button data-tab="orders">Orders <b class="pill" id="newCount" hidden></b></button>
+        <button data-tab="products">Products</button>
+        <button data-tab="delivery">Delivery</button>
+        <button data-tab="settings">Settings</button>
+        <button data-tab="account">My account</button>
+      </nav>
+      <div class="side-foot">
+        <a href="/" target="_blank" rel="noopener">View store ↗</a>
+        <button id="logout" class="link">Sign out</button>
+      </div>
+    </aside>
+    <main class="main">
+      <section data-panel="overview"></section>
+      <section data-panel="orders" hidden></section>
+      <section data-panel="products" hidden></section>
+      <section data-panel="delivery" hidden></section>
+      <section data-panel="settings" hidden></section>
+      <section data-panel="account" hidden></section>
+    </main>
+  </div>
+
+  <dialog id="orderDlg" class="dlg wide"></dialog>
+  <dialog id="productDlg" class="dlg wide"></dialog>
+  <dialog id="askDlg" class="dlg">
+    <form method="dialog" class="ask">
+      <h2 id="askTitle"></h2>
+      <p id="askText"></p>
+      <div class="row-end">
+        <button class="btn" value="no">Cancel</button>
+        <button class="btn danger" value="yes" id="askYes">OK</button>
+      </div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/jersey.js"></script>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>
