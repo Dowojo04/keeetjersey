@@ -108,7 +108,7 @@
     }
     $('#grid').innerHTML = list.map((p) => {
       const left = totalStock(p);
-      const badge = !left ? '<span class="badge out">Fully booked</span>' : p.salePrice ? '<span class="badge sale">Sale</span>' : p.featured ? '<span class="badge">Popular</span>' : '';
+      const badge = !left ? '<span class="badge out">Sold out</span>' : p.salePrice ? '<span class="badge sale">Sale</span>' : p.featured ? '<span class="badge">Popular</span>' : '';
       const hint = !left ? '' : left <= S.lowStock ? `<span class="hint low">Only ${left} left</span>` : p.printing ? '<span class="hint">Add your name &amp; number</span>' : '';
       return `<button class="card" type="button" data-id="${esc(p.id)}">
         <div class="card-img">${art(p)}${badge}</div>
@@ -156,7 +156,7 @@
     $('#pQty').value = 1;
     $('#pErr').textContent = '';
     $('#pAdd').disabled = !totalStock(p);
-    $('#pAdd').textContent = totalStock(p) ? 'Pre-order' : 'Fully booked';
+    $('#pAdd').textContent = totalStock(p) ? 'Add to bag' : 'Sold out';
     updateStockNote();
     renderMedia();
     pDlg.showModal();
@@ -225,7 +225,7 @@
     else cart.push({ key, productId: p.id, size: pick.size, qty, printName, printNumber });
     saveCart();
     pDlg.close();
-    toast('Added to your pre-orders');
+    toast('Added to your bag');
     openCart();
   });
 
@@ -252,7 +252,7 @@
   function renderCart() {
     if (!S) return;
     if (!cart.length) {
-      $('#cartItems').innerHTML = '<div class="empty"><p>No pre-orders yet. Pick a jersey to reserve it.</p></div>';
+      $('#cartItems').innerHTML = '<div class="empty"><p>Your bag is empty.</p></div>';
     } else {
       $('#cartItems').innerHTML = cart.map((l, i) => {
         const p = byId(l.productId);
@@ -373,7 +373,7 @@
     $('#coSubtotal').textContent = naira(sub);
     $('#coFee').textContent = fee === null ? 'Choose state' : fee ? naira(fee) : 'Free';
     $('#coTotal').textContent = naira(sub + (fee || 0));
-    $('#coSubmit').textContent = pay === 'paystack' ? `Pay ${naira(sub + (fee || 0))}` : 'Place pre-order';
+    $('#coSubmit').textContent = pay === 'paystack' ? `Pay ${naira(sub + (fee || 0))}` : 'Place order';
   }
   form.addEventListener('change', updateCheckout);
 
@@ -396,7 +396,7 @@
     };
     const btn = $('#coSubmit');
     btn.disabled = true;
-    btn.textContent = 'Placing your pre-order…';
+    btn.textContent = 'Placing your order…';
     try {
       const r = await fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       const j = await r.json().catch(() => ({}));
@@ -431,16 +431,16 @@
     } else if (j.payError) {
       how = `<div class="note">${esc(j.payError)}</div>`;
     }
-    const wa = S.whatsapp ? waLink(S.whatsapp, `Hello, I just placed pre-order ${o.ref}.`) : '';
+    const wa = S.whatsapp ? waLink(S.whatsapp, `Hello, I just placed order ${o.ref}.`) : '';
     $('#coDone').innerHTML = `
       <div class="tick">✓</div>
       <h2>Thank you, ${esc(o.customer.name.split(' ')[0])}!</h2>
-      <p>Your pre-order number is</p>
+      <p>Your order number is</p>
       <div class="ref">${esc(o.ref)}</div>
       ${how}
-      <p class="small muted">We'll message you when your jersey is ready to ship. Keep this number: use it with your email or phone number to track your pre-order.</p>
+      <p class="small muted">Keep this number: use it with your email or phone number to track your order. We'll message you when it ships.</p>
       <div class="btns">
-        <a class="btn btn-dark" href="${esc(link)}">View my pre-order</a>
+        <a class="btn btn-dark" href="${esc(link)}">View my order</a>
         ${wa ? `<a class="btn btn-ghost" href="${esc(wa)}" target="_blank" rel="noopener">Message us on WhatsApp</a>` : ''}
         <button class="btn btn-ghost" type="button" data-close>Keep shopping</button>
       </div>`;

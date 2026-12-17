@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Track your pre-order | Keeetjersey</title>
+  <title>Track your order | Keeetjersey</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Big+Shoulders+Display:wght@800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <script src="/theme.js"></script>
 </head>
@@ -28,18 +28,18 @@
 
   <main class="wrap page">
     <section id="finder">
-      <h2>Track your pre-order</h2>
+      <h2>Track your order</h2>
       <form class="panel track-form" id="findForm">
-        <label>Pre-order number<input name="ref" placeholder="KJ-XXXXXX" autocomplete="off" required></label>
-        <label>Email or phone number used for the pre-order<input name="contact" autocomplete="email" required></label>
-        <button class="btn btn-primary" type="submit">Find my pre-order</button>
+        <label>Order number<input name="ref" placeholder="KJ-XXXXXX" autocomplete="off" required></label>
+        <label>Email or phone number used for the order<input name="contact" autocomplete="email" required></label>
+        <button class="btn btn-primary" type="submit">Find my order</button>
         <p class="err" id="findErr" role="alert"></p>
         <div id="recent"></div>
       </form>
     </section>
 
     <section id="view" hidden>
-      <p><a href="/order.html" id="another">← Track another pre-order</a></p>
+      <p><a href="/order.html" id="another">← Track another order</a></p>
       <div class="panel">
         <div id="payMsg"></div>
         <div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center">
@@ -73,7 +73,7 @@
     </section>
   </main>
 
-  <footer class="foot"><p class="wrap small muted">Questions about your pre-order? <span id="contactLine">Contact us with your pre-order number.</span></p></footer>
+  <footer class="foot"><p class="wrap small muted">Questions about your order? <span id="contactLine">Contact us with your order number.</span></p></footer>
 
   <script src="/order.js"></script>
 </body>
