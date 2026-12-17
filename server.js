@@ -830,7 +830,7 @@ async function route(req, res) {
     return send(res, 200, { ok: true }, { 'Set-Cookie': 'kj_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0' });
   }
 
-  if (!p.startsWith('/api/admin/')) return send(res, 404, { error: 'Not found' });
+  if (!p.startsWith('/api/admin/')) return send(res, 404, { error: 'Not found', path: p });
   if (!signedIn(req)) return send(res, 401, { error: 'Please sign in.' });
   // only accept changes sent by the dashboard itself
   if (m !== 'GET' && req.headers['x-requested-with'] !== 'kj-admin') return send(res, 403, { error: 'Forbidden' });
