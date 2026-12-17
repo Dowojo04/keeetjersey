@@ -59,6 +59,8 @@
     renderChips();
     renderGrid();
     renderHero();
+    renderRail();
+    renderCats();
   }
 
   function renderContact() {
@@ -71,15 +73,93 @@
     $('#contactList').innerHTML = out.join('') || '<p class="muted">Contact details coming soon.</p>';
   }
 
+  // ------------------------------------------------------------ hero slider
+  let slide = 0;
+  let slideTimer;
+  let heroList = [];
   function renderHero() {
-    if (!$('#heroArt')) return;
-    const list = [...S.products.filter((p) => p.featured), ...S.products.filter((p) => !p.featured)].slice(0, 3);
-    $('#heroArt').innerHTML = list.map((p) => `<div class="hj">${art(p)}</div>`).join('');
+    const box = $('#heroSlides');
+    if (!box) return;
+    heroList = [...S.products.filter((p) => p.featured), ...S.products.filter((p) => !p.featured)].slice(0, 5);
+    if (!heroList.length) { $('.hero-stage').hidden = true; return; }
+    box.innerHTML = heroList.map((p, i) => `<button class="slide${i === 0 ? ' on' : ''}" type="button" data-id="${esc(p.id)}" aria-label="View ${esc(fullName(p))}" ${i ? 'tabindex="-1"' : ''}>${art(p)}</button>`).join('');
+    showSlide(0);
+    autoSlide();
   }
+  function showSlide(i) {
+    if (!heroList.length) return;
+    slide = (i + heroList.length) % heroList.length;
+    $$('#heroSlides .slide').forEach((el, k) => { el.classList.toggle('on', k === slide); el.tabIndex = k === slide ? 0 : -1; });
+    const p = heroList[slide];
+    $('#heroInfo').innerHTML = `<span class="card-team">${esc(p.team || p.category)}</span><b>${esc(p.name)}</b><span class="price">${naira(priceOf(p))}${p.salePrice ? `<s>${naira(p.price)}</s>` : ''}</span>`;
+  }
+  function autoSlide() {
+    clearInterval(slideTimer);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || heroList.length < 2) return;
+    slideTimer = setInterval(() => showSlide(slide + 1), 5000);
+  }
+  if ($('#heroSlides')) {
+    $('#heroPrev').addEventListener('click', () => { showSlide(slide - 1); autoSlide(); });
+    $('#heroNext').addEventListener('click', () => { showSlide(slide + 1); autoSlide(); });
+    $('#heroSlides').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) openProduct(b.dataset.id); });
+    $('.hero-stage').addEventListener('mouseenter', () => clearInterval(slideTimer));
+    $('.hero-stage').addEventListener('mouseleave', autoSlide);
+  }
+
+  // ------------------------------------------------------------ cards, new-in rail, categories
+  function cardHTML(p, newIn) {
+    const left = totalStock(p);
+    const badge = !left ? '<span class="badge out">Sold out</span>' : p.salePrice ? '<span class="badge sale">Sale</span>' : newIn ? '<span class="badge">New in</span>' : p.featured ? '<span class="badge">Popular</span>' : '';
+    const hint = !left ? '' : left <= S.lowStock ? `<span class="hint low">Only ${left} left</span>` : p.printing ? '<span class="hint">Name &amp; number available</span>' : '';
+    return `<button class="card" type="button" data-id="${esc(p.id)}">
+        <div class="card-img">${art(p)}${badge}</div>
+        <div class="card-body">
+          <span class="card-team">${esc(p.team || p.category)}</span>
+          <span class="card-name">${esc(p.name)}</span>
+          <p class="price">${naira(priceOf(p))}${p.salePrice ? `<s>${naira(p.price)}</s>` : ''}</p>
+          ${hint}
+          <span class="card-add">${left ? 'Add to bag' : 'See details'}</span>
+        </div>
+      </button>`;
+  }
+  function renderRail() {
+    const rail = $('#newRail');
+    if (!rail) return;
+    const list = [...S.products].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))).slice(0, 6);
+    rail.innerHTML = list.map((p) => cardHTML(p, true)).join('');
+  }
+  function usedCats() { return S.categories.filter((c) => S.products.some((p) => p.category === c)); }
+  function renderCats() {
+    const box = $('#catTiles');
+    const cats = usedCats();
+    if (box) {
+      box.innerHTML = cats.map((c) => {
+        const items = S.products.filter((p) => p.category === c);
+        const pic = items.find((p) => p.featured) || items[0];
+        return `<button class="cat" type="button" data-cat="${esc(c)}"><span class="cat-img">${art(pic)}</span><span class="cat-name">${esc(c)}</span><span class="cat-count">${items.length} ${items.length === 1 ? 'jersey' : 'jerseys'}</span></button>`;
+      }).join('');
+    }
+    const fc = $('#footCats');
+    if (fc) fc.innerHTML = '<li><a href="#shop" data-cat="All">All jerseys</a></li>' + cats.map((c) => `<li><a href="#shop" data-cat="${esc(c)}">${esc(c)}</a></li>`).join('');
+  }
+  function goCat(c) {
+    cat = c;
+    renderChips();
+    renderGrid();
+    $('#shop').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  ['#catTiles', '#footCats'].forEach((sel) => {
+    const el = $(sel);
+    if (el) el.addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (b) { e.preventDefault(); goCat(b.dataset.cat); } });
+  });
+  const railEl = $('#newRail');
+  if (railEl) railEl.addEventListener('click', (e) => { const c = e.target.closest('.card'); if (c) openProduct(c.dataset.id); });
+  const searchBtn = $('#openSearch');
+  if (searchBtn) searchBtn.addEventListener('click', () => { $('#shop').scrollIntoView(); $('#search').focus({ preventScroll: true }); });
 
   // ------------------------------------------------------------ product grid
   function renderChips() {
-    const cats = ['All', ...S.categories.filter((c) => S.products.some((p) => p.category === c))];
+    const cats = ['All', ...usedCats()];
     $('#chips').innerHTML = cats.map((c) => `<button class="chip" role="tab" type="button" aria-selected="${c === cat}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
   }
   $('#chips').addEventListener('click', (e) => {
@@ -106,20 +186,7 @@
       $('#grid').innerHTML = `<p class="muted">${S.products.length ? 'No jerseys match that search.' : 'New jerseys are on the way. Check back soon!'}</p>`;
       return;
     }
-    $('#grid').innerHTML = list.map((p) => {
-      const left = totalStock(p);
-      const badge = !left ? '<span class="badge out">Sold out</span>' : p.salePrice ? '<span class="badge sale">Sale</span>' : p.featured ? '<span class="badge">Popular</span>' : '';
-      const hint = !left ? '' : left <= S.lowStock ? `<span class="hint low">Only ${left} left</span>` : p.printing ? '<span class="hint">Add your name &amp; number</span>' : '';
-      return `<button class="card" type="button" data-id="${esc(p.id)}">
-        <div class="card-img">${art(p)}${badge}</div>
-        <div class="card-body">
-          <span class="card-team">${esc(p.team || p.category)}</span>
-          <span class="card-name">${esc(p.name)}</span>
-          <p class="price">${naira(priceOf(p))}${p.salePrice ? `<s>${naira(p.price)}</s>` : ''}</p>
-          ${hint}
-        </div>
-      </button>`;
-    }).join('');
+    $('#grid').innerHTML = list.map((p) => cardHTML(p, false)).join('');
   }
   $('#grid').addEventListener('click', (e) => {
     const c = e.target.closest('.card');
@@ -457,7 +524,7 @@
   async function refreshStock() {
     try {
       const r = await fetch('/api/store');
-      if (r.ok) { S = await r.json(); renderGrid(); renderCart(); }
+      if (r.ok) { S = await r.json(); renderGrid(); renderRail(); renderCart(); }
     } catch { /* ignore */ }
   }
 

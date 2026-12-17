@@ -9,51 +9,93 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Big+Shoulders+Display:wght@800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..900&family=Big+Shoulders+Display:wght@800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <script src="/theme.js"></script>
 </head>
 <body>
+  <div class="ticker" aria-label="Store news">
+    <div class="ticker-track">
+      <p><span>Your name and number printed on the back</span><span>Delivery to every state in Nigeria</span><span>Pay online, by transfer or on delivery</span><span>Retro classics back in stock</span><span>Kids sizes from 4 to 14</span></p>
+      <p aria-hidden="true"><span>Your name and number printed on the back</span><span>Delivery to every state in Nigeria</span><span>Pay online, by transfer or on delivery</span><span>Retro classics back in stock</span><span>Kids sizes from 4 to 14</span></p>
+    </div>
+  </div>
+
   <header class="top">
     <div class="wrap top-row">
-      <a class="logo" href="/" data-store-name>Keeetjersey</a>
+      <a class="logo" href="/" aria-label="Keeetjersey home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#ffd23f"/><path d="M14.5 10.5 10 12.5 6.5 17l3 4 2.5-1.7V30h16V19.3l2.5 1.7 3-4-3.5-4.5-4.5-2q-5.5 4-11 0z" fill="#16171b"/></svg><span data-store-name>Keeetjersey</span></a>
       <nav class="nav" aria-label="Main">
+        <a href="#top" aria-current="page">Home</a>
         <a href="#shop">Shop</a>
-        <a href="#how">How it works</a>
+        <a href="#categories">Categories</a>
+        <a href="#custom">Print your name</a>
         <a href="/order.html">Track order</a>
-        <a href="#contact">Contact</a>
       </nav>
-      <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to dark mode">
-        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
-      <button class="cart-btn" id="openCart" type="button" aria-label="Open your bag">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z M6 6 5 3H2 M9 20.5a1 1 0 1 0 0-.01 M18 20.5a1 1 0 1 0 0-.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>Bag</span>
-        <b id="cartCount" class="count" hidden>0</b>
-      </button>
+      <div class="top-actions">
+        <button class="icon-btn" type="button" id="openSearch" aria-label="Search jerseys">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch to dark mode">
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-btn cart-btn" id="openCart" type="button" aria-label="Open your bag">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <b id="cartCount" class="count" hidden>0</b>
+        </button>
+        <a class="pill pill-dark top-cta" href="#shop">Shop now</a>
+      </div>
     </div>
   </header>
 
-  <section class="hero">
-    <img class="hero-img" src="/images/hero.jpg" alt="A smiling footballer in a blue kit holding a ball" width="2000" height="1333">
-    <div class="hero-copy">
-      <p class="kicker">New 25/26 season kits</p>
-      <h1>Match-grade jerseys. Made yours.</h1>
-      <p class="lead" id="tagline">Football jerseys for every fan: club, country, retro and custom.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="#shop">Shop jerseys</a>
-        <a class="btn btn-line" href="#custom">Try your name</a>
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1><span>Your club.</span> <span class="h1-b">Your name.</span></h1>
+        <p class="lead" id="tagline">Club, country, retro and kids jerseys, printed with your name and number and delivered anywhere in Nigeria.</p>
+        <div class="hero-cta">
+          <a class="pill pill-hi" href="#shop">Shop the jerseys</a>
+          <a class="pill pill-line" href="#custom">Try your name</a>
+        </div>
+        <p class="hero-note">New-season kits are on pre-order and ship as soon as they land.</p>
       </div>
-      <p class="hero-note">New-season kits are on pre-order and ship as soon as they land.</p>
+      <div class="hero-stage">
+        <div class="slides" id="heroSlides" aria-live="polite"></div>
+        <div class="slide-bar">
+          <div class="slide-info" id="heroInfo"></div>
+          <div class="slide-nav">
+            <button class="round" type="button" id="heroPrev" aria-label="Previous jersey"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="round" type="button" id="heroNext" aria-label="Next jersey"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="perks">
     <div class="wrap perks-row">
-      <div><strong>Your name, your number</strong><span id="perkPrint">Custom printing on most jerseys</span></div>
-      <div><strong>Delivery across Nigeria</strong><span id="perkDelivery">Or pick up from us</span></div>
-      <div><strong>Pay your way</strong><span id="perkPay">Online, bank transfer or on delivery</span></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 4 6l-2 5 3 1.5V20h14v-7.5l3-1.5-2-5-4-2q-4 3-8 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><p><strong>Your name, your number</strong><span id="perkPrint">Custom printing on most jerseys</span></p></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6" cy="18" r="1.8" fill="var(--bg)" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="18" r="1.8" fill="var(--bg)" stroke="currentColor" stroke-width="1.8"/></svg><p><strong>Delivery across Nigeria</strong><span id="perkDelivery">Or pick up from us</span></p></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 10h19" stroke="currentColor" stroke-width="1.8"/></svg><p><strong>Pay your way</strong><span id="perkPay">Online, bank transfer or on delivery</span></p></div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="newTitle">
+    <div class="wrap">
+      <div class="band-head">
+        <div><p class="tag">Just landed</p><h2 id="newTitle">New in the shop</h2></div>
+        <a class="see-all" href="#shop">See every jersey</a>
+      </div>
+      <div class="rail" id="newRail"></div>
+    </div>
+  </section>
+
+  <section class="band band-alt" id="categories" aria-labelledby="catTitle">
+    <div class="wrap">
+      <div class="band-head">
+        <div><p class="tag">Find your fit</p><h2 id="catTitle">Shop by category</h2></div>
+      </div>
+      <div class="cats" id="catTiles"></div>
     </div>
   </section>
 
@@ -63,8 +105,9 @@
         <div class="studio-art" id="tryArt" aria-hidden="true"></div>
       </div>
       <form class="studio-panel" id="tryForm" aria-labelledby="studioTitle">
+        <p class="tag">Make it yours</p>
         <h2 id="studioTitle">Try your name on the back</h2>
-        <p class="muted">Type it in and see it printed. Add it to any jersey with printing when you order.</p>
+        <p class="muted">Type it in and watch it print. Add it to any jersey with printing when you order.</p>
         <div class="studio-fields">
           <label>Name<input id="tryName" maxlength="12" autocomplete="off" placeholder="YOUR NAME"></label>
           <label>Number<input id="tryNum" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="10"></label>
@@ -73,7 +116,7 @@
           <legend>Shirt colour</legend>
           <div class="swatches" id="trySwatches"></div>
         </fieldset>
-        <button class="btn btn-primary" type="submit">Choose a jersey to print</button>
+        <button class="pill pill-hi" type="submit">Choose a jersey to print</button>
       </form>
     </div>
   </section>
@@ -82,6 +125,7 @@
     <div class="wrap quality-grid">
       <img class="quality-img" src="/images/products/green-eagles-away.jpg" alt="Close-up of a white jersey with a green number 16 on the back" loading="lazy" width="900" height="900">
       <div>
+        <p class="tag">Quality you can feel</p>
         <h2>Built like the real thing</h2>
         <p class="lead-dark">Every shirt is made to be worn on the pitch, not just in photos.</p>
         <ul class="q-list">
@@ -94,28 +138,31 @@
     </div>
   </section>
 
-  <main id="shop" class="wrap shop">
-    <div class="shop-head">
-      <h2>Shop jerseys</h2>
-      <div class="tools">
-        <label class="search"><span class="sr">Search</span><input id="search" type="search" placeholder="Search team or jersey"></label>
-        <label><span class="sr">Sort</span>
-          <select id="sort">
-            <option value="featured">Featured</option>
-            <option value="new">Newest</option>
-            <option value="low">Price: low to high</option>
-            <option value="high">Price: high to low</option>
-          </select>
-        </label>
+  <main id="shop" class="band band-alt shop">
+    <div class="wrap">
+      <div class="band-head">
+        <div><p class="tag">The full range</p><h2>Shop all jerseys</h2></div>
+        <div class="tools">
+          <label class="search"><span class="sr">Search</span><input id="search" type="search" placeholder="Search team or jersey"></label>
+          <label><span class="sr">Sort</span>
+            <select id="sort">
+              <option value="featured">Featured</option>
+              <option value="new">Newest</option>
+              <option value="low">Price: low to high</option>
+              <option value="high">Price: high to low</option>
+            </select>
+          </label>
+        </div>
       </div>
+      <div class="chips" id="chips" role="tablist" aria-label="Categories"></div>
+      <div class="grid" id="grid" aria-live="polite"><p class="muted">Loading jerseys…</p></div>
     </div>
-    <div class="chips" id="chips" role="tablist" aria-label="Categories"></div>
-    <div class="grid" id="grid" aria-live="polite"><p class="muted">Loading jerseys…</p></div>
   </main>
 
   <section id="how" class="how">
-    <img class="how-photo" src="/images/fans.jpg" alt="Fans in green caps and jerseys watching a match from the stands" loading="lazy" width="1800" height="1200">
+    <img class="how-photo" src="/images/fans.jpg" alt="Fans in caps and jerseys watching a match from the stands" loading="lazy" width="1800" height="1200">
     <div class="how-body">
+      <p class="tag">Easy from start to finish</p>
       <h2>How ordering works</h2>
       <ol class="steps">
         <li><b>1</b><div><h3>Pick your jersey</h3><p>Choose your size. Want your name and number on the back? Add it and see a preview.</p></div></li>
@@ -127,17 +174,29 @@
 
   <footer id="contact" class="foot">
     <div class="wrap foot-grid">
-      <div>
-        <p class="logo" data-store-name>Keeetjersey</p>
-        <p class="muted" id="footTagline"></p>
+      <div class="foot-about">
+        <p class="foot-logo" data-store-name>Keeetjersey</p>
+        <p id="footTagline">Football jerseys for every fan, printed with your name and delivered across Nigeria.</p>
       </div>
-      <div id="contactList" class="contact-list"></div>
       <div>
-        <a href="/order.html">Track your order</a><br>
-        <a href="#shop">Shop all jerseys</a>
+        <h3>Shop</h3>
+        <ul class="foot-links" id="footCats"><li><a href="#shop">All jerseys</a></li></ul>
+      </div>
+      <div>
+        <h3>Help</h3>
+        <ul class="foot-links">
+          <li><a href="/order.html">Track your order</a></li>
+          <li><a href="#how">How ordering works</a></li>
+          <li><a href="#custom">Print your name</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Talk to us</h3>
+        <div id="contactList" class="contact-list"></div>
       </div>
     </div>
-    <p class="wrap small muted">© <span id="year"></span> <span data-store-name>Keeetjersey</span></p>
+    <p class="foot-word" aria-hidden="true" data-store-name>Keeetjersey</p>
+    <p class="wrap small foot-base">© <span id="year"></span> <span data-store-name>Keeetjersey</span>. All rights reserved.</p>
   </footer>
 
   <!-- product details -->
@@ -171,7 +230,7 @@
           <label>Quantity
             <span class="qty"><button type="button" id="pMinus" aria-label="Less">−</button><input id="pQty" type="number" min="1" max="20" value="1"><button type="button" id="pPlus" aria-label="More">+</button></span>
           </label>
-          <button class="btn btn-primary grow" type="submit" id="pAdd">Add to cart</button>
+          <button class="btn btn-primary grow" type="submit" id="pAdd">Add to bag</button>
         </div>
         <p class="err" id="pErr" role="alert"></p>
       </form>
