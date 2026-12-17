@@ -1,5 +1,7 @@
 # Keeetjersey
 
+Live store: https://keeetjersey.vercel.app (pre-orders)
+
 An online jersey store: customers browse jerseys, pick a size, add their own name and number, and order with delivery anywhere in Nigeria or pickup. They pay online with Paystack, by bank transfer, or on delivery. You manage orders, stock and settings from a dashboard.
 
 No dependencies: it only needs [Node.js](https://nodejs.org) 18 or newer.
