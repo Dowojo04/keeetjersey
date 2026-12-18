@@ -51,7 +51,7 @@
     if (S.tagline) { $('#tagline').textContent = S.tagline; $('#footTagline').textContent = S.tagline; }
     $('#year').textContent = new Date().getFullYear();
     $('#perkPrint').textContent = `Add a name and number for ${naira(S.printing.fee)}`;
-    $('#perkDelivery').textContent = '1.5 to 2 weeks after pre-orders close' + (S.delivery.pickup.enabled ? ', or pick up from us' : '');
+    $('#perkDelivery').textContent = '1½ to 2 weeks (10 to 14 days) after pre-orders close' + (S.delivery.pickup.enabled ? ', or pick up from us' : '');
     renderPreorder();
     const pays = [S.payments.paystack && 'card or transfer online', S.payments.transfer && 'bank transfer'].filter(Boolean);
     $('#perkPay').textContent = pays.length ? pays.join(', ').replace(/^./, (c) => c.toUpperCase()) : 'Pay online or by bank transfer before we send it';
@@ -76,8 +76,8 @@
   const fmt = (d, long) => d.toLocaleDateString('en-GB', long ? { weekday: 'long', day: 'numeric', month: 'long' } : { day: 'numeric', month: 'short' });
   function preorderText(withWindow) {
     const d = closeDate();
-    if (!d) return 'Delivery is 1.5 to 2 weeks after pre-orders close.';
-    let t = `Pre-orders close on ${fmt(d, true)}. Delivery is 1.5 to 2 weeks after that`;
+    if (!d) return 'Delivery is 1½ to 2 weeks (10 to 14 days) after pre-orders close.';
+    let t = `Pre-orders close on ${fmt(d, true)}. Delivery is 1½ to 2 weeks (10 to 14 days) after that`;
     if (withWindow) t += `, so expect it between ${fmt(new Date(+d + 10 * DAY))} and ${fmt(new Date(+d + 14 * DAY))}`;
     return t + '.';
   }

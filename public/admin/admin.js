@@ -632,7 +632,7 @@
             <label>Longest name allowed (letters)<input class="in" name="maxName" type="number" min="3" max="20" value="${s.printing.maxName}"></label>
             <label>Warn me when a size has this many or fewer<input class="in" name="lowStock" type="number" min="0" value="${s.lowStock}"></label>
           </div>
-          <label>Pre-order closing date <span class="hint">Shown on the store. Customers are told delivery is 1.5 to 2 weeks after this date.</span><input class="in" type="date" name="preorderCloses" value="${esc((s.preorder && s.preorder.closes) || '')}" style="max-width:220px"></label>
+          <label>Pre-order closing date <span class="hint">Shown on the store. Customers are told delivery is 1½ to 2 weeks (10 to 14 days) after this date.</span><input class="in" type="date" name="preorderCloses" value="${esc((s.preorder && s.preorder.closes) || '')}" style="max-width:220px"></label>
           <label>Categories <span class="hint">Separate with commas. They become the filter buttons on the store.</span><input class="in" name="categories" value="${esc(s.categories.join(', '))}"></label>
         </div>
 
