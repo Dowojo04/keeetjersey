@@ -51,7 +51,8 @@
     if (S.tagline) { $('#tagline').textContent = S.tagline; $('#footTagline').textContent = S.tagline; }
     $('#year').textContent = new Date().getFullYear();
     $('#perkPrint').textContent = `Add a name and number for ${naira(S.printing.fee)}`;
-    $('#perkDelivery').textContent = S.delivery.pickup.enabled ? 'Date depends on the jersey and when you order, or pick up from us' : 'Date depends on the jersey and when you order';
+    $('#perkDelivery').textContent = '1.5 to 2 weeks after pre-orders close' + (S.delivery.pickup.enabled ? ', or pick up from us' : '');
+    renderPreorder();
     const pays = [S.payments.paystack && 'card or transfer online', S.payments.transfer && 'bank transfer'].filter(Boolean);
     $('#perkPay').textContent = pays.length ? pays.join(', ').replace(/^./, (c) => c.toUpperCase()) : 'Pay online or by bank transfer before we send it';
     renderContact();
@@ -61,6 +62,30 @@
     renderHero();
     renderRail();
     renderCats();
+  }
+
+  // ------------------------------------------------------------ pre-order dates
+  const DAY = 86400000;
+  function closeDate() {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec((S.preorder && S.preorder.closes) || '');
+    if (!m) return null;
+    const d = new Date(+m[1], +m[2] - 1, +m[3]);
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    return d >= today ? d : null; // a date that has passed is not shown
+  }
+  const fmt = (d, long) => d.toLocaleDateString('en-GB', long ? { weekday: 'long', day: 'numeric', month: 'long' } : { day: 'numeric', month: 'short' });
+  function preorderText(withWindow) {
+    const d = closeDate();
+    if (!d) return 'Delivery is 1.5 to 2 weeks after pre-orders close.';
+    let t = `Pre-orders close on ${fmt(d, true)}. Delivery is 1.5 to 2 weeks after that`;
+    if (withWindow) t += `, so expect it between ${fmt(new Date(+d + 10 * DAY))} and ${fmt(new Date(+d + 14 * DAY))}`;
+    return t + '.';
+  }
+  function renderPreorder() {
+    $('#heroNote').textContent = preorderText(false);
+    $('#pPreNote').textContent = preorderText(true);
+    const d = closeDate();
+    $$('[data-pre-tick]').forEach((el) => { el.hidden = !d; if (d) el.textContent = `Pre-orders close ${fmt(d)}`; });
   }
 
   function renderContact() {
@@ -388,7 +413,7 @@
       sel.insertAdjacentHTML('beforeend', S.delivery.states.map((s) => `<option value="${esc(s.state)}">${esc(s.state)} (${naira(s.fee)})</option>`).join(''));
     }
     $('#pickupOpt').hidden = !S.delivery.pickup.enabled;
-    $('#coDays').textContent = 'Your delivery date depends on the jersey you choose and the day you order. We confirm it with you after you order.';
+    $('#coDays').textContent = preorderText(true);
     $('#coPickup').innerHTML = `Pick up${S.delivery.pickup.address ? ` from <b>${esc(S.delivery.pickup.address)}</b>` : ' from our store'}. We'll message you when your order is ready.`;
     // restore details from the last order on this device
     try {

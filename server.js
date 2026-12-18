@@ -85,8 +85,23 @@ async function initDb() {
       console.log('  No admin password yet: set the ADMIN_PASSWORD environment variable and redeploy.');
     }
   }
+  migrateCategories();
   await store.save(db);
   lastLoad = Date.now();
+}
+
+// One-time move from the first category list to the one the owner chose.
+function migrateCategories() {
+  const OLD = ['Club', 'National team', 'Retro', 'Training', 'Kids'];
+  const s = db.settings;
+  if (JSON.stringify(s.categories) !== JSON.stringify(OLD)) return;
+  s.categories = ['Standard jersey', 'Exclusive jersey', 'Retro', 'National', 'Kids'];
+  const MAP = { Club: 'Standard jersey', 'National team': 'National', Training: 'Standard jersey' };
+  for (const p of db.products) {
+    if (p.team === 'Lagos Lions FC' && p.name === 'Away Jersey 25/26' && p.category === 'Club') p.category = 'Exclusive jersey';
+    else if (MAP[p.category]) p.category = MAP[p.category];
+  }
+  console.log('  Categories updated to the new list.');
 }
 
 async function reloadDb() {
@@ -501,7 +516,7 @@ function storeInfo() {
   const s = db.settings;
   return {
     storeName: s.storeName, tagline: s.tagline, phone: s.phone, whatsapp: s.whatsapp, email: s.email, address: s.address,
-    instagram: s.instagram, categories: s.categories, lowStock: s.lowStock,
+    instagram: s.instagram, categories: s.categories, lowStock: s.lowStock, preorder: s.preorder,
     printing: s.printing, payments: paymentOptions(), bank: s.bank,
     delivery: {
       pickup: s.delivery.pickup, days: s.delivery.days, podStates: s.delivery.podStates,
@@ -659,6 +674,7 @@ function updateSettings(b) {
   if (!s.storeName) s.storeName = 'Keeetjersey';
   if (Array.isArray(b.categories)) s.categories = b.categories.map((c) => str(c, 40)).filter(Boolean).slice(0, 20);
   if (b.lowStock !== undefined) s.lowStock = int(b.lowStock, 0, 1000);
+  if (b.preorder) s.preorder = { closes: /^\d{4}-\d{2}-\d{2}$/.test(String(b.preorder.closes || '')) ? b.preorder.closes : '' };
   if (b.printing) s.printing = { fee: int(b.printing.fee, 0, 1000000), maxName: int(b.printing.maxName, 3, 20) };
   if (b.payments) s.payments = { paystack: !!b.payments.paystack, transfer: !!b.payments.transfer, pod: false };
   if (b.bank) s.bank = { bankName: str(b.bank.bankName, 80), accountName: str(b.bank.accountName, 120), accountNumber: str(b.bank.accountNumber, 20).replace(/\s/g, '') };

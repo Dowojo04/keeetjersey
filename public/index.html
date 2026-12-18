@@ -16,8 +16,8 @@
 <body>
   <div class="ticker" aria-label="Store news">
     <div class="ticker-track">
-      <p><span>Your name and number printed on the back</span><span>Delivery to every state in Nigeria</span><span>Pay online or by bank transfer</span><span>Retro classics back in stock</span><span>Kids sizes from 4 to 14</span></p>
-      <p aria-hidden="true"><span>Your name and number printed on the back</span><span>Delivery to every state in Nigeria</span><span>Pay online or by bank transfer</span><span>Retro classics back in stock</span><span>Kids sizes from 4 to 14</span></p>
+      <p><span data-pre-tick hidden></span><span>Your name and number printed on the back</span><span>Delivery to every state in Nigeria</span><span>Pay online or by bank transfer</span><span>Retro classics back in stock</span><span>Kids sizes from 4 to 14</span></p>
+      <p aria-hidden="true"><span data-pre-tick hidden></span><span>Your name and number printed on the back</span><span>Delivery to every state in Nigeria</span><span>Pay online or by bank transfer</span><span>Retro classics back in stock</span><span>Kids sizes from 4 to 14</span></p>
     </div>
   </div>
 
@@ -57,7 +57,7 @@
           <a class="pill pill-hi" href="#shop">Shop the jerseys</a>
           <a class="pill pill-line" href="#custom">Try your name</a>
         </div>
-        <p class="hero-note">New-season kits are on pre-order and ship as soon as they land.</p>
+        <p class="hero-note" id="heroNote">Delivery is 1.5 to 2 weeks after pre-orders close.</p>
       </div>
       <div class="hero-stage">
         <div class="slides" id="heroSlides" aria-live="polite"></div>
@@ -75,7 +75,7 @@
   <section class="perks">
     <div class="wrap perks-row">
       <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 4 6l-2 5 3 1.5V20h14v-7.5l3-1.5-2-5-4-2q-4 3-8 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><p><strong>Your name, your number</strong><span id="perkPrint">Custom printing on most jerseys</span></p></div>
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6" cy="18" r="1.8" fill="var(--bg)" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="18" r="1.8" fill="var(--bg)" stroke="currentColor" stroke-width="1.8"/></svg><p><strong>Delivery across Nigeria</strong><span id="perkDelivery">Date depends on the jersey and when you order</span></p></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6" cy="18" r="1.8" fill="var(--bg)" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="18" r="1.8" fill="var(--bg)" stroke="currentColor" stroke-width="1.8"/></svg><p><strong>Delivery across Nigeria</strong><span id="perkDelivery">1.5 to 2 weeks after pre-orders close</span></p></div>
       <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 10h19" stroke="currentColor" stroke-width="1.8"/></svg><p><strong>Pay your way</strong><span id="perkPay">Online or by bank transfer</span></p></div>
     </div>
   </section>
@@ -167,7 +167,7 @@
       <ol class="steps">
         <li><b>1</b><div><h3>Pick your jersey</h3><p>Choose your size. Want your name and number on the back? Add it and see a preview.</p></div></li>
         <li><b>2</b><div><h3>Place your order</h3><p>Pay online by card, or send a bank transfer. We start on your order once payment is in.</p></div></li>
-        <li><b>3</b><div><h3>We deliver</h3><p>We send it to your door anywhere in Nigeria, or you pick it up. Your delivery date depends on the jersey and the day you order, and you can track it any time with your order number.</p></div></li>
+        <li><b>3</b><div><h3>We deliver</h3><p>Delivery is 1.5 to 2 weeks after pre-orders close, to your door anywhere in Nigeria, or you pick it up. Track it any time with your order number.</p></div></li>
       </ol>
     </div>
   </section>
@@ -212,7 +212,7 @@
         <h2 id="pName"></h2>
         <p class="price" id="pPrice"></p>
         <p id="pDesc" class="muted"></p>
-        <p class="pre-note">New-season kits ship as soon as they land. We keep you updated by message.</p>
+        <p class="pre-note" id="pPreNote">Delivery is 1.5 to 2 weeks after pre-orders close.</p>
         <fieldset>
           <legend>Size</legend>
           <div class="sizes" id="pSizes"></div>
